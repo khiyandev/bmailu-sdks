@@ -1,10 +1,10 @@
-=== Bmailu ===
+=== PostWing for Bmailu ===
 Contributors: khiyandev
 Tags: email, smtp, wp_mail, transactional email, email api
 Requires at least: 5.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Send all WordPress email through the Bmailu Email API, signed with your own doma
 
 == Description ==
 
-Bmailu replaces the way WordPress sends email. Every message that WordPress, your theme or another plugin sends with `wp_mail()` goes to the Bmailu Email API instead of the server's `mail()` function. Your email is signed (DKIM, SPF, DMARC) with your own verified domain, so it is far less likely to land in spam.
+PostWing for Bmailu is the official WordPress plugin for Bmailu, the email service at bmailu.com. It replaces the way WordPress sends email. Every message that WordPress, your theme or another plugin sends with `wp_mail()` goes to the Bmailu Email API instead of the server's `mail()` function. Your email is signed (DKIM, SPF, DMARC) with your own verified domain, so it is far less likely to land in spam.
 
 Features:
 
@@ -36,10 +36,10 @@ This plugin connects to the Bmailu Email API at `https://app.bmailu.com/api/v1`.
 
 == Installation ==
 
-1. Install the plugin from Plugins → Add New, or upload the `bmailu` folder to `/wp-content/plugins/`.
+1. Install the plugin from Plugins → Add New, or upload the `postwing-for-bmailu` folder to `/wp-content/plugins/`.
 2. Activate it.
 3. In your Bmailu account, verify a sending domain and create an API key on the Developers page.
-4. Go to Settings → Bmailu. Paste the API key, and set the From email (an address on your verified domain) and the From name.
+4. Go to Settings → PostWing for Bmailu. Paste the API key, and set the From email (an address on your verified domain) and the From name.
 5. Click "Send test email".
 
 To keep the key out of the database, add this line to `wp-config.php` instead of saving it on the settings page:
@@ -71,6 +71,9 @@ Yes, with the `bmailu_api_base_url` filter, for example for testing:
 `add_filter( 'bmailu_api_base_url', function () { return 'http://127.0.0.1:8080/api/v1'; } );`
 
 == Changelog ==
+
+= 0.1.1 =
+* Renamed to PostWing for Bmailu (slug postwing-for-bmailu) at the WordPress.org review's request. No change in behaviour; settings and the BMAILU_API_KEY constant are unchanged.
 
 = 0.1.0 =
 * First release: sends `wp_mail()` through the Bmailu Email API, settings page, test email, fallback option.

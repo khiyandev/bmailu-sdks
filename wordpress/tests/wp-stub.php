@@ -58,7 +58,7 @@ function wp_parse_url( $url, $component = -1 ) { return parse_url( $url, $compon
 function wp_basename( $path ) { return basename( $path ); }
 function network_home_url() { return 'https://www.example.org'; }
 function is_admin() { return false; }
-function plugin_basename( $file ) { return 'bmailu/' . basename( $file ); }
+function plugin_basename( $file ) { return 'postwing-for-bmailu/' . basename( $file ); }
 function __( $s, $domain = 'default' ) { return $s; }
 function esc_html( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES ); }
 function esc_attr( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES ); }

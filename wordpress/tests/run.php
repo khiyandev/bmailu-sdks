@@ -3,8 +3,8 @@
 // Usage: BMAILU_TEST_API=http://127.0.0.1:port/api/v1 BMAILU_TEST_KEY=bmk_... php tests/run.php
 
 require __DIR__ . '/wp-stub.php';
-require __DIR__ . '/../bmailu/bmailu.php';
-require __DIR__ . '/../bmailu/includes/class-bmailu-admin.php';
+require __DIR__ . '/../postwing-for-bmailu/postwing-for-bmailu.php';
+require __DIR__ . '/../postwing-for-bmailu/includes/class-bmailu-admin.php';
 
 $api = getenv( 'BMAILU_TEST_API' );
 $key = getenv( 'BMAILU_TEST_KEY' );
@@ -138,8 +138,8 @@ define( 'BMAILU_API_KEY', $key );
 check( 'constant: wins over option', $key === Bmailu_Mailer::api_key() && true === wp_mail( 'a@example.com', 'Const', 'x' ) );
 
 // 10. uninstall.php removes the option.
-define( 'WP_UNINSTALL_PLUGIN', 'bmailu/bmailu.php' );
-require __DIR__ . '/../bmailu/uninstall.php';
+define( 'WP_UNINSTALL_PLUGIN', 'postwing-for-bmailu/postwing-for-bmailu.php' );
+require __DIR__ . '/../postwing-for-bmailu/uninstall.php';
 check( 'uninstall: option deleted', false === get_option( 'bmailu_settings' ) );
 
 echo "\n$passed passed, $failed failed\n";

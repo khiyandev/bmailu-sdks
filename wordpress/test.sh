@@ -2,7 +2,7 @@
 # Bmailu WordPress plugin tests: php -l on every PHP file, then the plugin against the shared local API.
 set -eu
 cd "$(dirname "$0")"
-for f in $(find bmailu tests -name '*.php'); do php -l "$f" >/dev/null || { echo "php -l failed: $f"; exit 1; }; done
+for f in $(find postwing-for-bmailu tests -name '*.php'); do php -l "$f" >/dev/null || { echo "php -l failed: $f"; exit 1; }; done
 echo "php -l: all files OK"
 
 OUT=$(mktemp)

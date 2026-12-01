@@ -137,7 +137,7 @@ class Bmailu_Mailer {
 		$code    = isset( $body['error']['code'] ) ? (string) $body['error']['code'] : 'http_' . $status;
 		$message = isset( $body['error']['message'] ) ? (string) $body['error']['message'] : sprintf(
 			/* translators: %d: HTTP status code. */
-			__( 'The Bmailu API answered with HTTP status %d.', 'bmailu' ),
+			__( 'The Bmailu API answered with HTTP status %d.', 'postwing-for-bmailu' ),
 			$status
 		);
 		return new WP_Error(
@@ -222,20 +222,20 @@ class Bmailu_Mailer {
 		$to = is_array( $atts['to'] ) ? $atts['to'] : self::split_list( (string) $atts['to'] );
 		$to = array_values( array_filter( array_map( 'trim', array_map( 'strval', $to ) ) ) );
 		if ( ! $to ) {
-			return new WP_Error( 'missing_required_field', __( 'The email has no recipient.', 'bmailu' ) );
+			return new WP_Error( 'missing_required_field', __( 'The email has no recipient.', 'postwing-for-bmailu' ) );
 		}
 		if ( count( $to ) + count( $cc ) + count( $bcc ) > self::MAX_RECIPIENTS ) {
 			return new WP_Error(
 				'too_many_recipients',
 				/* translators: %d: maximum number of recipients. */
-				sprintf( __( 'Bmailu sends to at most %d recipients (To + Cc + Bcc) per email.', 'bmailu' ), self::MAX_RECIPIENTS )
+				sprintf( __( 'Bmailu sends to at most %d recipients (To + Cc + Bcc) per email.', 'postwing-for-bmailu' ), self::MAX_RECIPIENTS )
 			);
 		}
 		if ( count( $reply_to ) > self::MAX_REPLY_TO ) {
 			return new WP_Error(
 				'too_many_recipients',
 				/* translators: %d: maximum number of Reply-To addresses. */
-				sprintf( __( 'Bmailu allows at most %d Reply-To addresses.', 'bmailu' ), self::MAX_REPLY_TO )
+				sprintf( __( 'Bmailu allows at most %d Reply-To addresses.', 'postwing-for-bmailu' ), self::MAX_REPLY_TO )
 			);
 		}
 
@@ -292,12 +292,12 @@ class Bmailu_Mailer {
 			}
 			if ( ! is_file( $path ) || ! is_readable( $path ) ) {
 				/* translators: %s: file name. */
-				return new WP_Error( 'attachment_not_readable', sprintf( __( 'Could not read the attachment %s.', 'bmailu' ), wp_basename( $path ) ) );
+				return new WP_Error( 'attachment_not_readable', sprintf( __( 'Could not read the attachment %s.', 'postwing-for-bmailu' ), wp_basename( $path ) ) );
 			}
 			$content = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file given to wp_mail().
 			if ( false === $content || '' === $content ) {
 				/* translators: %s: file name. */
-				return new WP_Error( 'attachment_not_readable', sprintf( __( 'Could not read the attachment %s.', 'bmailu' ), wp_basename( $path ) ) );
+				return new WP_Error( 'attachment_not_readable', sprintf( __( 'Could not read the attachment %s.', 'postwing-for-bmailu' ), wp_basename( $path ) ) );
 			}
 			$filename = is_string( $key ) && '' !== trim( $key ) ? trim( $key ) : wp_basename( $path );
 			$out[]    = array(
@@ -307,7 +307,7 @@ class Bmailu_Mailer {
 		}
 		if ( count( $out ) > self::MAX_ATTACHMENTS ) {
 			/* translators: %d: maximum number of attachments. */
-			return new WP_Error( 'too_many_attachments', sprintf( __( 'Bmailu allows at most %d attachments per email.', 'bmailu' ), self::MAX_ATTACHMENTS ) );
+			return new WP_Error( 'too_many_attachments', sprintf( __( 'Bmailu allows at most %d attachments per email.', 'postwing-for-bmailu' ), self::MAX_ATTACHMENTS ) );
 		}
 		return $out;
 	}
