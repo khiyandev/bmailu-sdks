@@ -1,11 +1,13 @@
 """End-to-end tests against sdks/test-server.js (started by test.sh, config in BMAILU_TEST_JSON)."""
 import base64
+import gc
 import json
 import os
 import subprocess
 import sys
 import time
 import unittest
+import warnings
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
@@ -72,6 +74,20 @@ class BmailuTest(unittest.TestCase):
             self.b.emails.send({"from": "x@nope.test", "to": TO, "subject": "x", "text": "x"})
         self.assertEqual(ctx.exception.code, "domain_not_verified")
         self.assertEqual(ctx.exception.status, 403)
+
+    def test_error_response_closed(self):
+        # L20: an API error must not leave the HTTP response open (ResourceWarning: unclosed socket).
+        def fail():
+            try:
+                self.b.emails.send({"from": "x@nope.test", "to": TO, "subject": "x", "text": "x"})
+            except BmailuError:
+                pass
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always", ResourceWarning)
+            fail()
+            gc.collect()
+        leaks = [str(w.message) for w in caught if issubclass(w.category, ResourceWarning)]
+        self.assertEqual(leaks, [])
 
     def test_sending_key_restricted(self):
         s = Bmailu(CFG["sending_key"], base_url=CFG["api"])

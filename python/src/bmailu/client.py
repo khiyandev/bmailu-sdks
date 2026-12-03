@@ -8,7 +8,7 @@ import urllib.parse
 import urllib.request
 from typing import Any, Dict, List, Mapping, Optional, Union
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 DEFAULT_BASE_URL = "https://app.bmailu.com/api/v1"
 
 JSON = Dict[str, Any]
@@ -101,7 +101,8 @@ class Bmailu:
             with urllib.request.urlopen(req, timeout=self.timeout) as res:
                 return self._parse(res.read(), res.headers.get("Content-Type", ""))
         except urllib.error.HTTPError as e:
-            raw = e.read()
+            with e:  # close the error response (else ResourceWarning: unclosed response)
+                raw = e.read()
             parsed = self._parse(raw, e.headers.get("Content-Type", "") if e.headers else "")
             err = parsed.get("error") if isinstance(parsed, dict) else None
             if isinstance(err, dict):

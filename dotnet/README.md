@@ -1,6 +1,6 @@
 # Bmailu .NET SDK
 
-Send email with the Bmailu Email API from C# and .NET (net8.0 and netstandard2.0).
+Send email with the Bmailu Email API from C# and .NET (net10.0, net8.0 and netstandard2.0).
 It uses only System.Net.Http and System.Text.Json.
 
 Docs: https://bmailu.com/docs/
@@ -65,6 +65,6 @@ timestamp is more than 5 minutes away.
 ## Tests
 
 `./test.sh` starts the local test API (`../test-server.js`, needs Node) and runs `dotnet test` in the
-`mcr.microsoft.com/dotnet/sdk:8.0` Docker image.
+`mcr.microsoft.com/dotnet/sdk:10.0` Docker image.
 
 License: MIT.
